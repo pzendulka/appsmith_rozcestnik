@@ -17,6 +17,9 @@
     },
     {
       "key": "menuItems.menuItemf9a6tvjcm2.onClick"
+    },
+    {
+      "key": "menuItems.menuItemMeshAgent.onClick"
     }
   ],
   "isCompact": false,
@@ -45,6 +48,15 @@
       "label": "Zaměstnanecké slevy",
       "onClick": "{{navigateTo('Zaměstnanecké slevy', {}, 'NEW_WINDOW');}}",
       "widgetId": "ofr51hqs4h"
+    },
+    "menuItemMeshAgent": {
+      "id": "menuItemMeshAgent",
+      "index": 2,
+      "isDisabled": false,
+      "isVisible": true,
+      "label": "Mesh agent",
+      "onClick": "{{showModal(ModalMeshAgent.name);}}",
+      "widgetId": ""
     }
   },
   "menuItemsSource": "STATIC",

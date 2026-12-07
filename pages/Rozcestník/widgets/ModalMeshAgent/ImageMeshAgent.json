@@ -1,0 +1,37 @@
+{
+  "animateLoading": true,
+  "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
+  "bottomRow": 39,
+  "boxShadow": "none",
+  "defaultImage": "",
+  "dynamicBindingPathList": [
+    {
+      "key": "borderRadius"
+    }
+  ],
+  "enableDownload": false,
+  "enableRotation": false,
+  "image": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAYgAAAGIAQAAAABzOEqLAAADm0lEQVR4nO1ci47jMAhk0P7/L3OCAbvd00lJe7FSF3pKncSoFxNgeHhhcpL0LIM0x3HSE3NJzXHlWomVglh+/Aq/cyjGryCzlsdxUjlLPyEJEUF8+erDBAaDX/RhnEnNav04QfoaBxCL70sfMvADYgAJuQRxVsvjBOk7HObL72qCsGGhEmXN8J9+4yDp0Ymbc1jIhP8giMOzNOQjnuOz/YdQCSiIPFg5j3nf1v2v9Gs55C989a8PqfHVtfLAUzyICa/oy42w673faI7jpHQVjp6oIwFt3XeEJMK9hyeRdCq9ugveREDMhRAa4UpC85X+PYMPUHD9tl/sP6zArY/pKSbQHQPjuP3HGdJXOMC1dr+RwNbNVmpIqISLASEXa/04Q/oihzE9kjYpLBedOycN2Iu2V2vwFVIXMlcSK0+QlQgLI8nV/uM46UsciMUPdeCQviJyWD5ngitr/bg+Pge14TEtwktuuNKOGWjR2n9crx/mCUS68sS3sfaZynqEWvBZba8ux1eSEomEVR5otwIHRzxoqR4tj8v1A9SRgab8k67cw0M/Wk5peZwifY3DCuSOBHslsDIIpHowaGx7dXm9FnTf6TPCQJU/T6iL6e1bHiviD0tJsO5RMkiZMAYB77c8FtTPZdQBHdjWefWYFBjGG79xivTL64Mo55B5w3H+oCeSkeI9n0M34QA7evLsV0fJzKWg7ra9WmGvLBLtjEHoLDLwSOg7cr63fa90I3uFZwBF9x1V2wg8GAgirddNn0M34fhJVFvhBnOJEQi6RqSMiLHaf6zyHzJy7HFt3PVMlj32NaD9x4J8u1SyhFC3kFYYK2bf4W6FkrqnnusmHEJHXs3UcYXXRnd7tWZJ18+X9ZdIumvKYsaDEw7Dpdbxx5r8rkW/QoYbRFWVJSkXL+VW7qnnug8HWKVlvBHC8RsZAwbKipgEmeW97XPslU+Ef2WNo8YFcke90BpfLelnwMxfVRkwM4m1K0RGpH7P90r34YA9INohk6gLZihICwZq022fY7f+doxtINV6VV1XXf9Yqh+kbHGvhpIcDwOGrn/o4v21yIxutYpmu08CL8lM1z31XHeqR6FceLWN/t60xsQiU+73fA7dSR5JlV3PFONsKxlpd2l/vk6C4Kao6rwqQ1X1QctC+z3fK92EAxNEVcMVg8NR73ion9/4OXTD/bWSzSRzP+08s9o91X+/ZFX88dHvlTbHYdLjU+XbOf4A5JPjz4VF23YAAAAASUVORK5CYII=",
+  "imageShape": "RECTANGLE",
+  "isLoading": false,
+  "isVisible": true,
+  "key": "76szs3ri2u",
+  "leftColumn": 17,
+  "maxZoomLevel": 1,
+  "minWidth": 280,
+  "mobileBottomRow": 39,
+  "mobileLeftColumn": 17,
+  "mobileRightColumn": 47,
+  "mobileTopRow": 11,
+  "needsErrorInfo": false,
+  "objectFit": "contain",
+  "parentId": "08z7xfm6o8",
+  "renderMode": "CANVAS",
+  "responsiveBehavior": "hug",
+  "rightColumn": 47,
+  "topRow": 11,
+  "type": "IMAGE_WIDGET",
+  "version": 1,
+  "widgetId": "sjse7l1vsy",
+  "widgetName": "ImageMeshAgent"
+}
