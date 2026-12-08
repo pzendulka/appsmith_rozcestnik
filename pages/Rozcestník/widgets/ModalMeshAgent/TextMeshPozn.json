@@ -36,7 +36,7 @@
   "responsiveBehavior": "fill",
   "rightColumn": 63,
   "shouldTruncate": false,
-  "text": "Načtěte QR kód fotoaparátem telefonu nebo čtečkou a nainstalujte staženou aplikaci. Telefon může při instalaci chtít povolit instalaci z neznámého zdroje.",
+  "text": "Kód 1 načtěte fotoaparátem telefonu a nainstalujte staženou aplikaci (telefon může chtít povolit instalaci z neznámého zdroje). Kód 2 pak načtěte v otevřené aplikaci Mesh agent.",
   "textAlign": "CENTER",
   "textColor": "#231F20",
   "topRow": 40,
