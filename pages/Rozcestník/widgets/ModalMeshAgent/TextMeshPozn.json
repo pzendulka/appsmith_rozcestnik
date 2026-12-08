@@ -1,7 +1,7 @@
 {
   "animateLoading": true,
   "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
-  "bottomRow": 45,
+  "bottomRow": 51,
   "dynamicBindingPathList": [
     {
       "key": "truncateButtonColor"
@@ -11,6 +11,9 @@
     },
     {
       "key": "borderRadius"
+    },
+    {
+      "key": "text"
     }
   ],
   "dynamicHeight": "AUTO_HEIGHT",
@@ -25,10 +28,10 @@
   "maxDynamicHeight": 9000,
   "minDynamicHeight": 4,
   "minWidth": 450,
-  "mobileBottomRow": 45,
+  "mobileBottomRow": 51,
   "mobileLeftColumn": 1,
   "mobileRightColumn": 63,
-  "mobileTopRow": 40,
+  "mobileTopRow": 45,
   "needsErrorInfo": false,
   "overflow": "NONE",
   "parentId": "08z7xfm6o8",
@@ -36,10 +39,10 @@
   "responsiveBehavior": "fill",
   "rightColumn": 63,
   "shouldTruncate": false,
-  "text": "Kód 1 načtěte fotoaparátem telefonu a nainstalujte staženou aplikaci (telefon může chtít povolit instalaci z neznámého zdroje). Kód 2 pak načtěte v otevřené aplikaci Mesh agent.",
+  "text": "{{(appsmith.store.meshKrok || 1) === 1 ? 'Telefon může při instalaci chtít povolit instalaci z neznámého zdroje. Po instalaci klikněte nahoře na krok 2.' : 'Tento kód nenačítejte fotoaparátem, jen v aplikaci Mesh agent. Telefon se pak objeví ve skupině Nezařazené.'}}",
   "textAlign": "CENTER",
   "textColor": "#231F20",
-  "topRow": 40,
+  "topRow": 45,
   "truncateButtonColor": "{{appsmith.theme.colors.primaryColor}}",
   "type": "TEXT_WIDGET",
   "version": 1,

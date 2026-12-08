@@ -8,7 +8,7 @@
   "children": [
     {
       "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
-      "bottomRow": 470,
+      "bottomRow": 540,
       "boxShadow": "{{appsmith.theme.boxShadow.appBoxShadow}}",
       "canExtend": true,
       "detachFromLayout": true,
@@ -29,9 +29,9 @@
       "leftColumn": 0,
       "maxDynamicHeight": 9000,
       "minDynamicHeight": 4,
-      "minHeight": 470,
+      "minHeight": 540,
       "minWidth": 450,
-      "mobileBottomRow": 470,
+      "mobileBottomRow": 540,
       "mobileLeftColumn": 0,
       "mobileRightColumn": 403.5,
       "mobileTopRow": 0,
@@ -57,7 +57,7 @@
     }
   ],
   "dynamicHeight": "AUTO_HEIGHT",
-  "height": 470,
+  "height": 540,
   "isCanvas": true,
   "isLoading": false,
   "key": "55egqese1w",

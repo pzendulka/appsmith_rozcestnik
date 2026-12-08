@@ -1,7 +1,7 @@
 {
   "animateLoading": true,
   "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
-  "bottomRow": 10,
+  "bottomRow": 15,
   "dynamicBindingPathList": [
     {
       "key": "truncateButtonColor"
@@ -11,13 +11,16 @@
     },
     {
       "key": "borderRadius"
+    },
+    {
+      "key": "text"
     }
   ],
   "dynamicHeight": "AUTO_HEIGHT",
   "dynamicTriggerPathList": [],
   "fontFamily": "{{appsmith.theme.fontFamily.appFont}}",
   "fontSize": "0.875rem",
-  "fontStyle": "BOLD",
+  "fontStyle": "",
   "isLoading": false,
   "isVisible": true,
   "key": "qfx5iu5nsp",
@@ -25,21 +28,21 @@
   "maxDynamicHeight": 9000,
   "minDynamicHeight": 4,
   "minWidth": 450,
-  "mobileBottomRow": 10,
+  "mobileBottomRow": 15,
   "mobileLeftColumn": 1,
-  "mobileRightColumn": 31,
-  "mobileTopRow": 6,
+  "mobileRightColumn": 63,
+  "mobileTopRow": 11,
   "needsErrorInfo": false,
   "overflow": "NONE",
   "parentId": "08z7xfm6o8",
   "renderMode": "CANVAS",
   "responsiveBehavior": "fill",
-  "rightColumn": 31,
+  "rightColumn": 63,
   "shouldTruncate": false,
-  "text": "1. Stáhnout a nainstalovat Mesh agenta",
+  "text": "{{(appsmith.store.meshKrok || 1) === 1 ? 'Krok 1: Načtěte kód fotoaparátem telefonu a nainstalujte staženou aplikaci.' : 'Krok 2: Otevřete nainstalovanou aplikaci Mesh agent a načtěte tento kód v ní.'}}",
   "textAlign": "CENTER",
   "textColor": "#231F20",
-  "topRow": 6,
+  "topRow": 11,
   "truncateButtonColor": "{{appsmith.theme.colors.primaryColor}}",
   "type": "TEXT_WIDGET",
   "version": 1,

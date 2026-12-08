@@ -1,12 +1,15 @@
 {
   "animateLoading": true,
   "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
-  "bottomRow": 39,
+  "bottomRow": 44,
   "boxShadow": "none",
   "defaultImage": "",
   "dynamicBindingPathList": [
     {
       "key": "borderRadius"
+    },
+    {
+      "key": "isVisible"
     }
   ],
   "enableDownload": false,
@@ -14,22 +17,22 @@
   "image": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAagAAAGoAQAAAAA7yUxtAAAEAklEQVR4nO1c2ZLcMAgUqv3/XyYF3Y08eUklD7HESJv1+hBVYdocasGYj38Y81+ExpV6jvtpfMOnMVwG5rzADR5xcI9fXOWz/fWaTaV+hIoNN7c4NR82LACzmmY458wD9JqdpcyEjLkHNLSksDY8l3Fx5iF69ZaysJyAJgBz3fgNulf/h38xvkHK8yc9YRhSOMUEzcNBPuE6TK92Uq6kw1Ywy5vwjXkXHpMzD9GreX7of/yRyP56zaZSttycRXqINDCOyA/DP+JRZSFH6DWbSo1cWpXteDrCsqV0f5qgW9e+3kXZ88QTKCXuYWGCMIwtzIumZ0e8h7OxlCUMBigyxUjfh7ww4Ip/wJPx7gy9uvIbA1mgJcMBcJgSipTKRzC+TPf312v2lbLExtITphnBG8LYcilWcU35yRF6tZQyUYLOvxywLuWJCR4gzIn76zUbS9nCwhWkLJnEvIMAlrApBzlDr45SP2CcyphcJgbnl8EM51yKXX+4AR81kG54BjDtpGBfBQkIt8d4fsB7OHvzGyYiI69wrkyf1gWvibi2v16zr5TBmgywhMsLdGhVtf+VCSLzjzP06ivlyDSsaHiMXIzxBrj63Ge56693/aFhnTzoB2sHJR9jVjlDOtBD3sPe8WuQhycLBXg4o8h5eMT99ZpNpewjzzCYVjnGxEzcVHnGE/SajflDI787aE1gfnFnrZHXnBP0mt2lTBxH1gIIrSTuYxVWdFVOOkivflK+tpMdFLxWYbVKjingNkDgH6FXSyl78LzOi5XVV/lolQpg1v56zb5SBhLKWYD4USSg0qgIaSy6uf7w9XoAF04aAU7+1l4LyERRHke8h12ljIHJVf8EHgMBTc6SxkX+/gi9Wkr9MEjlxUrYH4vlwi1Sjbv/tYV9GfYlrZxisb3lAsPi0knGpP3fw9lYylghb2I11uqZRsddsDSvy2/skM87ynsXOfXkEUFaPajGM97DvnyUi6R38vOoRazNShna5aPexmuwxIYrLpEaYA2rKVYNLOyLvf0OL+eHnsWigzz8g+Coaja2gt39rw3il6ne0BaP+MFGwTMyit39r9fxctHzvgpuhNYj6VAQOyEuz6ZSpg1JjoWJyujrWwMI7c0P3843Rn3BhqudSE1GzD8evcs5a//3cH5Bf+VQUW8FMqbw68+1ry3sK4bzoFbKPFaDpbou07yufe3y/TZW3ZXaTc78Xs0PCmP7+43ZVGowZOmY5lM2t0LX8+Ta1xYoe/WAsTwqb7InRT17SBr3fw/nd0h5bDZXM2yW2XywhyQ4jtOrV/+y68pESqEeQHQGn62q0f31mk2l7FH3NBZ0VREF1v6ZbNz18ibrr1bv4bxSj3E/jef4n5/GL3MhYbZti5yXAAAAAElFTkSuQmCC",
   "imageShape": "RECTANGLE",
   "isLoading": false,
-  "isVisible": true,
+  "isVisible": "{{(appsmith.store.meshKrok || 1) === 2}}",
   "key": "irpizsfquf",
-  "leftColumn": 33,
+  "leftColumn": 17,
   "maxZoomLevel": 1,
   "minWidth": 280,
-  "mobileBottomRow": 39,
-  "mobileLeftColumn": 33,
-  "mobileRightColumn": 63,
-  "mobileTopRow": 11,
+  "mobileBottomRow": 44,
+  "mobileLeftColumn": 17,
+  "mobileRightColumn": 47,
+  "mobileTopRow": 16,
   "needsErrorInfo": false,
   "objectFit": "contain",
   "parentId": "08z7xfm6o8",
   "renderMode": "CANVAS",
   "responsiveBehavior": "hug",
-  "rightColumn": 63,
-  "topRow": 11,
+  "rightColumn": 47,
+  "topRow": 16,
   "type": "IMAGE_WIDGET",
   "version": 1,
   "widgetId": "rrggnk11sx",

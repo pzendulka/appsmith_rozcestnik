@@ -55,7 +55,7 @@
       "isDisabled": false,
       "isVisible": true,
       "label": "Mesh agent",
-      "onClick": "{{showModal(ModalMeshAgent.name);}}",
+      "onClick": "{{storeValue('meshKrok', 1); showModal(ModalMeshAgent.name);}}",
       "widgetId": ""
     }
   },
