@@ -47,20 +47,18 @@ export default {
 
 	async logout(message) {
 		clearInterval("ukolyTimer");
-		closeModal(ModUkol.name);
 		await storeValue("ukolySession", null, false);
 		await storeValue("ukolyUser", "", false);
 		await storeValue("ukolyExp", 0, false);
 		await storeValue("ukolyTasks", [], false);
 		await storeValue("ukolyTask", null, false);
+		await storeValue("ukolyOpen", null, false);
 		await UkLogin.clear();
 		await UkList.clear();
 		await UkDetail.clear();
 		await UkDone.clear();
 		await UkComment.clear();
 		resetWidget("InputUkAuth", false);
-		resetWidget("InputUkKomentar", false);
-		resetWidget("TblUkoly", false);
 		if (message) showAlert(message, "info");
 	},
 
@@ -111,110 +109,50 @@ export default {
 		if (data) showAlert("Seznam je aktuální.", "success");
 	},
 
-	// ------------------------------------------------------------ seznam úkolů
-	rows() {
-		const today = moment().format("YYYY-MM-DD");
-		return (appsmith.store.ukolyTasks || []).map((t) => ({
-			gid: t.gid,
-			stav: t.completed ? "✔ Hotovo" : !t.due_on ? "Bez termínu" : t.due_on < today ? "🔴 Po termínu" : t.due_on === today ? "🟠 Dnes" : "Později",
-			ukol: t.name,
-			termin: t.due_on ? moment(t.due_on).format("D. M. YYYY") : "",
-			projekt: t.project || "",
-		}));
-	},
-
-	summary() {
-		const today = moment().format("YYYY-MM-DD");
-		const open = (appsmith.store.ukolyTasks || []).filter((t) => !t.completed);
-		if (!open.length) return "Nemáš žádný nedokončený úkol. 🎉";
-		const late = open.filter((t) => t.due_on && t.due_on < today).length;
-		const now = open.filter((t) => t.due_on === today).length;
-		return "Nedokončené úkoly: " + open.length + "  ·  po termínu: " + late + "  ·  na dnes: " + now + "  ·  Klikni na úkol pro detail.";
-	},
-
-	// ------------------------------------------------------------ detail úkolu
-	async openDetail() {
-		const row = TblUkoly.selectedRow;
-		if (!row || !row.gid) return;
+	// ------------------------------------------------------------ seznam a detail úkolu
+	// Seznam i detail kreslí vlastní komponenta CstUkoly (zdroj ukoly_ui.js a ukoly_ui.css). Data si bere
+	// z appsmith.store (ukolyTasks, ukolyOpen, ukolyTask, ukolySent) a akce posílá do funkcí níže.
+	async openDetail(gid) {
+		if (!gid) return;
 		await storeValue("ukolyTask", null, false);
-		resetWidget("InputUkKomentar", false);
-		showModal(ModUkol.name);
-		const data = await this.call(UkDetail, { task_gid: row.gid });
+		await storeValue("ukolyOpen", gid, false);
+		const data = await this.call(UkDetail, { task_gid: gid });
+		if (appsmith.store.ukolyOpen !== gid) return;      // mezitím zavřeno nebo otevřen jiný úkol
 		if (!data) {
-			closeModal(ModUkol.name);
+			await storeValue("ukolyOpen", null, false);
 			return;
 		}
 		await storeValue("ukolyTask", data.task, false);
 	},
 
-	closeDetail() {
-		closeModal(ModUkol.name);
+	async closeDetail() {
+		await storeValue("ukolyOpen", null, false);
+		await storeValue("ukolyTask", null, false);
 	},
 
-	// po zavření okna zrušit výběr řádku, aby šel stejný úkol otevřít znovu
-	detailClosed() {
-		resetWidget("TblUkoly", false);
-	},
-
-	detailTitle() {
-		const t = appsmith.store.ukolyTask;
-		return t ? t.name : "Načítám úkol…";
-	},
-
-	detailMeta() {
-		const t = appsmith.store.ukolyTask;
-		if (!t) return "";
-		const parts = [t.due_on ? "Termín: " + moment(t.due_on).format("D. M. YYYY") : "Bez termínu"];
-		if (t.project) parts.push(t.project);
-		if (t.completed) parts.push("✔ hotovo");
-		return parts.join("  ·  ");
-	},
-
-	detailNotes() {
-		const t = appsmith.store.ukolyTask;
-		return t ? t.notes || "(bez popisu)" : "";
-	},
-
-	detailComments() {
-		const t = appsmith.store.ukolyTask;
-		if (!t) return "";
-		const c = t.comments || [];
-		if (!c.length) return "Zatím žádné komentáře.";
-		return c.map((k) => (k.at ? moment(k.at).format("D. M. HH:mm") + "  " : "") + (k.author ? k.author + ": " : "") + k.text).join("\n\n");
-	},
-
-	doneLabel() {
-		const t = appsmith.store.ukolyTask;
-		return t && t.completed ? "↩ Vrátit mezi nedokončené" : "✔ Hotovo";
-	},
-
-	doneColor() {
-		const t = appsmith.store.ukolyTask;
-		return t && t.completed ? "#6B7280" : "#15803D";
-	},
-
-	async toggleDone() {
-		const t = appsmith.store.ukolyTask;
-		if (!t) return;
-		const completed = !t.completed;
-		const data = await this.call(UkDone, { task_gid: t.gid, completed: completed });
+	// Odškrtnutí v seznamu i tlačítko v detailu. Detail zůstává otevřený, úkol se v seznamu přesune do „Hotovo“.
+	async toggleDone(gid, completed) {
+		if (!gid) return;
+		const data = await this.call(UkDone, { task_gid: gid, completed: completed !== false });
 		if (!data) return;
-		closeModal(ModUkol.name);
-		showAlert((completed ? "Hotovo: " : "Vráceno mezi nedokončené: ") + t.name, "success");
+		const open = appsmith.store.ukolyTask;
+		if (open && data.task && open.gid === data.task.gid) {
+			await storeValue("ukolyTask", Object.assign({}, open, data.task), false);
+		}
+		showAlert((data.task && data.task.completed ? "Hotovo: " : "Vráceno mezi nedokončené: ") + ((data.task && data.task.name) || ""), "success");
 	},
 
-	async comment() {
-		const t = appsmith.store.ukolyTask;
-		if (!t) return;
-		const text = String(InputUkKomentar.text || "").trim();
-		if (!text) {
+	async comment(gid, text) {
+		const body = String(text || "").trim();
+		if (!gid) return;
+		if (!body) {
 			showAlert("Napiš text komentáře.", "warning");
 			return;
 		}
-		const data = await this.call(UkComment, { task_gid: t.gid, text: text });
+		const data = await this.call(UkComment, { task_gid: gid, text: body });
 		if (!data) return;
-		await storeValue("ukolyTask", data.task, false);
-		resetWidget("InputUkKomentar", false);
+		if (appsmith.store.ukolyOpen === gid) await storeValue("ukolyTask", data.task, false);
+		await storeValue("ukolySent", Date.now(), false);   // komponenta podle toho vyprázdní pole pro psaní
 		showAlert("Komentář je přidaný.", "success");
 	},
 }

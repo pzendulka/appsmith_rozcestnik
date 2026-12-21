@@ -49,7 +49,7 @@
   "responsiveBehavior": "fill",
   "rightColumn": 64,
   "shouldTruncate": false,
-  "text": "Načti svou kartu čtečkou, nebo napiš PIN a potvrď. Uvidíš jen úkoly, které máš v Asaně přidělené, a můžeš je označit jako hotové nebo k nim napsat komentář.\nPo 5 minutách bez akce tě stránka sama odhlásí. Až skončíš, dej „Odhlásit“.",
+  "text": "Načti svou kartu čtečkou, nebo napiš PIN a potvrď. Uvidíš jen úkoly, které máš v Asaně přidělené, a můžeš je odškrtnout jako hotové nebo k nim napsat komentář.\nPo 5 minutách bez akce tě stránka sama odhlásí. Až skončíš, dej „Odhlásit“.",
   "textAlign": "LEFT",
   "textColor": "#1E3A8A",
   "topRow": 6,

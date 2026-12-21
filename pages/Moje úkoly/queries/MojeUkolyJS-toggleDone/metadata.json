@@ -6,7 +6,14 @@
   "unpublishedAction": {
     "actionConfiguration": {
       "encodeParamsToggle": true,
-      "jsArguments": [],
+      "jsArguments": [
+        {
+          "name": "gid"
+        },
+        {
+          "name": "completed"
+        }
+      ],
       "paginationType": "NONE",
       "timeoutInMillisecond": 60000
     },
