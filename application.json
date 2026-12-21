@@ -44,6 +44,10 @@
     {
       "id": "Párování Asany",
       "isDefault": false
+    },
+    {
+      "id": "Úkoly poboček",
+      "isDefault": false
     }
   ],
   "unpublishedApplicationDetail": {

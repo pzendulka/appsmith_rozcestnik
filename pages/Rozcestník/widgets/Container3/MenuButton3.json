@@ -20,6 +20,9 @@
     },
     {
       "key": "menuItems.menuItem3.onClick"
+    },
+    {
+      "key": "menuItems.menuItemUkolyPobocek.onClick"
     }
   ],
   "isCompact": false,
@@ -56,6 +59,15 @@
       "isVisible": true,
       "label": "Statistika prodejen",
       "onClick": "{{navigateTo('https://aplikace.armedstore.cz/app/statistiky-prodeju/statistiky-prodejcu-6ae8571c4c5f81aaf0359364?branch=main', {}, 'NEW_WINDOW');}}",
+      "widgetId": ""
+    },
+    "menuItemUkolyPobocek": {
+      "id": "menuItemUkolyPobocek",
+      "index": 3,
+      "isDisabled": false,
+      "isVisible": true,
+      "label": "Úkoly poboček",
+      "onClick": "{{navigateTo('Úkoly poboček', {}, 'SAME_WINDOW');}}",
       "widgetId": ""
     }
   },
