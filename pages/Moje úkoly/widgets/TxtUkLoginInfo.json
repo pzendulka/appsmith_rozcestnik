@@ -4,7 +4,7 @@
   "borderColor": "#BFDBFE",
   "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
   "borderWidth": "1",
-  "bottomRow": 13,
+  "bottomRow": 83,
   "dynamicBindingPathList": [
     {
       "key": "borderRadius"
@@ -36,10 +36,10 @@
   "maxDynamicHeight": 9000,
   "minDynamicHeight": 4,
   "minWidth": 450,
-  "mobileBottomRow": 13,
+  "mobileBottomRow": 83,
   "mobileLeftColumn": 1,
   "mobileRightColumn": 64,
-  "mobileTopRow": 6,
+  "mobileTopRow": 76,
   "needsErrorInfo": false,
   "overflow": "NONE",
   "parentColumnSpace": 16.8125,
@@ -52,7 +52,7 @@
   "text": "Načti svou kartu čtečkou, nebo napiš PIN a potvrď. Uvidíš jen úkoly, které máš v Asaně přidělené, a můžeš je odškrtnout jako hotové nebo k nim napsat komentář.\nPo 5 minutách bez akce tě stránka sama odhlásí. Až skončíš, dej „Odhlásit“.",
   "textAlign": "LEFT",
   "textColor": "#1E3A8A",
-  "topRow": 6,
+  "topRow": 76,
   "truncateButtonColor": "{{appsmith.theme.colors.primaryColor}}",
   "type": "TEXT_WIDGET",
   "version": 1,

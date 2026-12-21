@@ -1,11 +1,11 @@
 export default {
 	// ------------------------------------------------------------ přihlášení a odpočet
 	// Vše se drží jen v paměti stránky (storeValue s persist=false), po obnovení stránky je uživatel odhlášen.
+	// Odpočet ukazuje komponenta podle ukolyExp; tick() tady jen hlídá vypršení a odhlásí.
 	async keep(data) {
 		if (!data || !data.session) return;
 		await storeValue("ukolySession", data.session, false);
 		await storeValue("ukolyUser", (data.user && data.user.name) || "", false);
-		await storeValue("ukolyNow", Date.now(), false);
 		await storeValue("ukolyExp", Date.now() + (data.expires_in || 0) * 1000, false);
 		if (data.tasks) await storeValue("ukolyTasks", data.tasks, false);
 	},
@@ -40,9 +40,7 @@ export default {
 		}
 		if (Date.now() >= (appsmith.store.ukolyExp || 0)) {
 			await this.logout("Čas vypršel, stránka tě odhlásila.");
-			return;
 		}
-		await storeValue("ukolyNow", Date.now(), false);
 	},
 
 	async logout(message) {
@@ -64,21 +62,6 @@ export default {
 
 	loggedIn() {
 		return !!appsmith.store.ukolySession;
-	},
-
-	userText() {
-		return "👤 " + (appsmith.store.ukolyUser || "");
-	},
-
-	countdownText() {
-		const ms = (appsmith.store.ukolyExp || 0) - (appsmith.store.ukolyNow || 0);
-		const s = Math.max(0, Math.ceil(ms / 1000));
-		return "⏱ Odhlášení za " + Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
-	},
-
-	countdownColor() {
-		const ms = (appsmith.store.ukolyExp || 0) - (appsmith.store.ukolyNow || 0);
-		return ms <= 60000 ? "#B91C1C" : "#231F20";
 	},
 
 	// ------------------------------------------------------------ volání služby
@@ -110,8 +93,9 @@ export default {
 	},
 
 	// ------------------------------------------------------------ seznam a detail úkolu
-	// Seznam i detail kreslí vlastní komponenta CstUkoly (zdroj ukoly_ui.js a ukoly_ui.css). Data si bere
-	// z appsmith.store (ukolyTasks, ukolyOpen, ukolyTask, ukolySent) a akce posílá do funkcí níže.
+	// Horní lištu (jméno, odpočet, Obnovit, Odhlásit), seznam i detail kreslí vlastní komponenta CstUkoly
+	// (zdroj ukoly_ui.js a ukoly_ui.css). Data si bere z appsmith.store (ukolyUser, ukolyExp, ukolyTasks,
+	// ukolyOpen, ukolyTask, ukolySent) a akce posílá do funkcí níže, do refresh() a do logout().
 	async openDetail(gid) {
 		if (!gid) return;
 		await storeValue("ukolyTask", null, false);

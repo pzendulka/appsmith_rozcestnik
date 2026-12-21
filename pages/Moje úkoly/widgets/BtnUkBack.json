@@ -1,7 +1,7 @@
 {
   "animateLoading": true,
   "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
-  "bottomRow": 4,
+  "bottomRow": 74,
   "boxShadow": "none",
   "buttonColor": "#475569",
   "buttonVariant": "PRIMARY",
@@ -9,9 +9,15 @@
   "dynamicBindingPathList": [
     {
       "key": "borderRadius"
+    },
+    {
+      "key": "isVisible"
     }
   ],
   "dynamicPropertyPathList": [
+    {
+      "key": "isVisible"
+    },
     {
       "key": "onClick"
     }
@@ -24,14 +30,14 @@
   "isDefaultClickDisabled": true,
   "isDisabled": false,
   "isLoading": false,
-  "isVisible": true,
+  "isVisible": "{{ !MojeUkolyJS.loggedIn() }}",
   "key": "imynq4f809",
   "leftColumn": 1,
   "minWidth": 120,
-  "mobileBottomRow": 4,
+  "mobileBottomRow": 74,
   "mobileLeftColumn": 1,
   "mobileRightColumn": 12,
-  "mobileTopRow": 0,
+  "mobileTopRow": 70,
   "needsErrorInfo": false,
   "onClick": "{{navigateTo('Rozcestník', {}, 'SAME_WINDOW');}}",
   "parentColumnSpace": 16.8125,
@@ -44,7 +50,7 @@
   "responsiveBehavior": "hug",
   "rightColumn": 12,
   "text": "← Rozcestník",
-  "topRow": 0,
+  "topRow": 70,
   "type": "BUTTON_WIDGET",
   "version": 1,
   "widgetId": "9u1uf2bga8",

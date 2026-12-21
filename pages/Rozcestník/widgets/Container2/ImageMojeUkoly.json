@@ -1,0 +1,45 @@
+{
+  "animateLoading": true,
+  "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
+  "bottomRow": 8,
+  "boxShadow": "none",
+  "defaultImage": "",
+  "dynamicBindingPathList": [
+    {
+      "key": "borderRadius"
+    }
+  ],
+  "dynamicTriggerPathList": [
+    {
+      "key": "onClick"
+    }
+  ],
+  "enableDownload": false,
+  "enableRotation": false,
+  "image": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAADi0lEQVR42u2dzZGEIBCFNwRDIARDMARD8LwnQzADQzAEQjAEQiAEzGDWg1ZNbeGMyN9r6EPfZmehP20auh/zs/3+/rDlM3YCA2AAbAzgkbW7dYe1DCCuid3G3eRuZrfXhZnjM+PxNwzA04bd1AeHfzN1fAcDcLR+N+3h+P+mj+9kAF+sOULIK5LJ438wgItF1UR0/vs60TKAPM6Hg1Cj86EgIKSXOZz/DkHUDEBldP57qlolgAnA+adNtQEQQM4/TdQEYAEEsNQCoAF0/mlNDQBGYABjDQAUMABVOgDk8JMlDKUG0BEA0JUMYCQAYCwZwEQAwFQygJkAgLlkACsBACu/AfwG8BrAWRBnQbwPKPUoAh1A8WdBEtj5sgYAAzCAYaukHmAAnW9qqQegpqNZ6sI5WxBN7U9/7q6Icau4EobSF4RwNrTm9AFCN7SpMfRwbyj3hnJ3NJo+QCTqmFBI+jFEhUzMmsHMCpn7p6Zr4EynQ5wrukqy8+wjXVAdT00n3Bwqx/nLm7Een+nRQk2JSnm+quDi6VQWje75ZA7gT2ZzjPGci7ZkUEHfMl8xtfRYFJEU7IPHoi99ROBPBxtKxa4zg8g+F9eN0hpxc9Qm3nnH2vStLhs9l3CT4qhgSPTUpzjq6EMBSF3DjanVSq1NG3wB5CqgLwU4/xYE5O6FkFWq3NW3wRVA7isEQnapIXTjXV6JgN5Grj03O80W9uKn4KVPCo1TPu0iaO0vwx0AeiujYQqxAUx/A4DaNjgV8PRb3wIqImr9AIAGnYu6AiBAB/wkI0LXIQgbAHT1iot2C12LNtoASPBBu3SwoasxpQ2AAh+0i3oFfR7KBuDFANLPhdqguwIWYAbAABgAWQB3Sn2CKgDNi3D6nT2l3NnlPjdFZU9D6SINlzLlAj6XyQYAffFy6ZgYqCQT/wdugAftUhNAvp3RfDqOngsIP+hhaP4EQBDO/6nsB8S3kuSCmjEQ1SF/fJMp1FJ9BHUCLPY3d9tS+gI6ItDS6961M24hHHrQQtHytDdUZdz1hlTSNJnn8rg5N8fAQzsfei53B74kDDsxNWRNwnC03JmLa4exAV9wERZm49LZ/SStWyM89TkuzmgjzcUpbfZp+ZYBBougYg9xLYJ8OpdQulp5Izyh/9r13V/tfp+Lt+45xiLXWYzEz4tbgNjmEjRJ4OsC+K4IBsDGABgAGwNgAGwZ7A9aVDQgLXsddgAAAABJRU5ErkJggg==",
+  "imageShape": "RECTANGLE",
+  "isLoading": false,
+  "isVisible": true,
+  "key": "q1f7ijvt4r",
+  "leftColumn": 34,
+  "maxZoomLevel": 1,
+  "minWidth": 40,
+  "mobileBottomRow": 8,
+  "mobileLeftColumn": 34,
+  "mobileRightColumn": 37,
+  "mobileTopRow": 4,
+  "needsErrorInfo": false,
+  "objectFit": "contain",
+  "onClick": "{{navigateTo('Moje úkoly', {}, 'SAME_WINDOW');}}",
+  "parentColumnSpace": 16.25,
+  "parentId": "dcozx5495z",
+  "parentRowSpace": 10,
+  "renderMode": "CANVAS",
+  "responsiveBehavior": "hug",
+  "rightColumn": 37,
+  "topRow": 4,
+  "type": "IMAGE_WIDGET",
+  "version": 1,
+  "widgetId": "hk2snak6lv",
+  "widgetName": "ImageMojeUkoly"
+}

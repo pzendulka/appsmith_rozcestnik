@@ -1,7 +1,7 @@
 {
   "animateLoading": true,
   "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
-  "bottomRow": 4,
+  "bottomRow": 74,
   "dynamicBindingPathList": [
     {
       "key": "borderRadius"
@@ -10,25 +10,33 @@
       "key": "fontFamily"
     },
     {
+      "key": "isVisible"
+    },
+    {
       "key": "truncateButtonColor"
     }
   ],
   "dynamicHeight": "FIXED",
+  "dynamicPropertyPathList": [
+    {
+      "key": "isVisible"
+    }
+  ],
   "dynamicTriggerPathList": [],
   "fontFamily": "{{appsmith.theme.fontFamily.appFont}}",
   "fontSize": "1.5rem",
   "fontStyle": "BOLD",
   "isLoading": false,
-  "isVisible": true,
+  "isVisible": "{{ !MojeUkolyJS.loggedIn() }}",
   "key": "hcrsqfrwwx",
   "leftColumn": 14,
   "maxDynamicHeight": 9000,
   "minDynamicHeight": 4,
   "minWidth": 450,
-  "mobileBottomRow": 4,
+  "mobileBottomRow": 74,
   "mobileLeftColumn": 14,
   "mobileRightColumn": 40,
-  "mobileTopRow": 0,
+  "mobileTopRow": 70,
   "needsErrorInfo": false,
   "overflow": "NONE",
   "parentColumnSpace": 16.8125,
@@ -41,7 +49,7 @@
   "text": "Moje úkoly",
   "textAlign": "LEFT",
   "textColor": "#231F20",
-  "topRow": 0,
+  "topRow": 70,
   "truncateButtonColor": "{{appsmith.theme.colors.primaryColor}}",
   "type": "TEXT_WIDGET",
   "version": 1,

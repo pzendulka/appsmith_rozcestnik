@@ -1,14 +1,17 @@
 {
   "animateLoading": true,
   "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
-  "bottomRow": 4,
+  "bottomRow": 8,
   "boxShadow": "none",
-  "buttonColor": "#15803D",
+  "buttonColor": "{{appsmith.theme.colors.primaryColor}}",
   "buttonVariant": "PRIMARY",
   "disabledWhenInvalid": false,
   "dynamicBindingPathList": [
     {
       "key": "borderRadius"
+    },
+    {
+      "key": "buttonColor"
     }
   ],
   "dynamicPropertyPathList": [
@@ -25,28 +28,29 @@
   "isDisabled": false,
   "isLoading": false,
   "isVisible": true,
-  "key": "5efacz1k6c",
-  "leftColumn": 19,
+  "key": "dkqaq7x1e7",
+  "leftColumn": 37,
   "minWidth": 120,
-  "mobileBottomRow": 4,
-  "mobileLeftColumn": 19,
-  "mobileRightColumn": 33,
-  "mobileTopRow": 0,
+  "mobileBottomRow": 8,
+  "mobileLeftColumn": 37,
+  "mobileRightColumn": 51,
+  "mobileTopRow": 4,
   "needsErrorInfo": false,
   "onClick": "{{navigateTo('Moje úkoly', {}, 'SAME_WINDOW');}}",
-  "parentColumnSpace": 16.5,
-  "parentId": "d2pg58va23",
+  "parentColumnSpace": 16.25,
+  "parentId": "dcozx5495z",
   "parentRowSpace": 10,
   "placement": "CENTER",
   "recaptchaType": "V3",
   "renderMode": "CANVAS",
   "resetFormOnClick": false,
   "responsiveBehavior": "hug",
-  "rightColumn": 33,
-  "text": "✅ Moje úkoly",
-  "topRow": 0,
+  "rightColumn": 51,
+  "text": "Moje úkoly",
+  "tooltip": "Tvoje úkoly z Asany: přihlášení kartou nebo PINem",
+  "topRow": 4,
   "type": "BUTTON_WIDGET",
   "version": 1,
-  "widgetId": "759xcmlh63",
+  "widgetId": "egqa8k5euk",
   "widgetName": "ButtonMojeUkoly"
 }
