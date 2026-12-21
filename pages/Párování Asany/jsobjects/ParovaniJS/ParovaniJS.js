@@ -21,6 +21,22 @@ export default {
 		if (data && data.employees) showAlert("Seznam je aktuální.", "success");
 	},
 
+	// záložka Projekty poboček: který projekt v Asaně patří pobočce (prázdné project_gid přiřazení zruší)
+	async project(pobocka, project_gid) {
+		if (!pobocka) return;
+		let saved = false;
+		try {
+			await PaProject.run({ admin: this.admin(), pobocka: pobocka, project_gid: project_gid || "" });
+			saved = true;
+		} catch (e) {
+			const err = PaProject.data || {};
+			showAlert(err.error || "Uložení se nepodařilo. Zkus to znovu.", "error");
+		}
+		await this.reload();
+		await storeValue("parovaniRev", Date.now(), false);
+		if (saved) showAlert("Uloženo.", "success");
+	},
+
 	async pair(pairs) {
 		if (!Array.isArray(pairs) || !pairs.length) return;
 		let saved = 0;
