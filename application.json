@@ -36,6 +36,10 @@
     {
       "id": "Dashboard PZZ - Příjem",
       "isDefault": false
+    },
+    {
+      "id": "Moje úkoly",
+      "isDefault": false
     }
   ],
   "unpublishedApplicationDetail": {
