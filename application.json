@@ -40,6 +40,10 @@
     {
       "id": "Moje úkoly",
       "isDefault": false
+    },
+    {
+      "id": "Párování Asany",
+      "isDefault": false
     }
   ],
   "unpublishedApplicationDetail": {

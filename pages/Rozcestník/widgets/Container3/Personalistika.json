@@ -24,6 +24,9 @@
     },
     {
       "key": "menuItems.menuItem9vn9psd62y.onClick"
+    },
+    {
+      "key": "menuItems.menuItemParovaniAsany.onClick"
     }
   ],
   "isCompact": false,
@@ -61,6 +64,15 @@
       "label": "Správa PINů",
       "onClick": "{{navigateTo('https://aplikace.armedstore.cz/app/appsmith-sprava-pinu/sprava-pinu-6acdfeab4c5f81aaf0358bd3?branch=main', {}, 'NEW_WINDOW');}}",
       "widgetId": "aou6o8bi0y"
+    },
+    "menuItemParovaniAsany": {
+      "id": "menuItemParovaniAsany",
+      "index": 4,
+      "isDisabled": false,
+      "isVisible": true,
+      "label": "Párování Asany",
+      "onClick": "{{navigateTo('Párování Asany', {}, 'SAME_WINDOW');}}",
+      "widgetId": ""
     },
     "menuItemcmg951phgv": {
       "id": "menuItemcmg951phgv",
