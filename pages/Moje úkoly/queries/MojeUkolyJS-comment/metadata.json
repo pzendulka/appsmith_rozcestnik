@@ -12,6 +12,9 @@
         },
         {
           "name": "text"
+        },
+        {
+          "name": "mentions"
         }
       ],
       "paginationType": "NONE",

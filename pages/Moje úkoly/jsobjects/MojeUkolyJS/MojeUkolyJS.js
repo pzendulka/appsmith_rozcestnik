@@ -51,6 +51,9 @@ export default {
 		await storeValue("ukolyTasks", [], false);
 		await storeValue("ukolyTask", null, false);
 		await storeValue("ukolyOpen", null, false);
+		await storeValue("ukolyLide", null, false);
+		await UkPeople.clear();
+		await UkAssign.clear();
 		await UkLogin.clear();
 		await UkList.clear();
 		await UkDetail.clear();
@@ -126,17 +129,39 @@ export default {
 		showAlert((data.task && data.task.completed ? "Hotovo: " : "Vráceno mezi nedokončené: ") + ((data.task && data.task.name) || ""), "success");
 	},
 
-	async comment(gid, text) {
+	// mentions = ID lidí z Asany, které komentář zmiňuje přes @Jméno; Asana jim pošle upozornění
+	async comment(gid, text, mentions) {
 		const body = String(text || "").trim();
+		const people = Array.isArray(mentions) ? mentions : [];
 		if (!gid) return;
 		if (!body) {
 			showAlert("Napiš text komentáře.", "warning");
 			return;
 		}
-		const data = await this.call(UkComment, { task_gid: gid, text: body });
+		const data = await this.call(UkComment, { task_gid: gid, text: body, mentions: people });
 		if (!data) return;
 		if (appsmith.store.ukolyOpen === gid) await storeValue("ukolyTask", data.task, false);
 		await storeValue("ukolySent", Date.now(), false);   // komponenta podle toho vyprázdní pole pro psaní
-		showAlert("Komentář je přidaný.", "success");
+		const told = data.mentioned || [];
+		if (told.length) showAlert("Komentář je přidaný. Upozornění dostane: " + told.join(", "), "success");
+		else if (people.length) showAlert("Komentář je přidaný, ale zmínku se zapsat nepodařilo. Upozornění nikomu nepřijde.", "warning");
+		else showAlert("Komentář je přidaný.", "success");
+	},
+
+	// ------------------------------------------------------------ lidé z Asany (předání úkolu, zmínky)
+	// Seznam si komponenta vyžádá, až je potřeba (otevřený výběr řešitele nebo napsaný zavináč). Drží se do odhlášení.
+	async loadPeople() {
+		if (appsmith.store.ukolyLide || UkPeople.isLoading) return;
+		const data = await this.call(UkPeople, {});
+		if (data && data.people) await storeValue("ukolyLide", data.people, false);
+	},
+
+	// Předání úkolu jinému člověku: úkol z mých úkolů zmizí, nového řešitele upozorní Asana.
+	async assign(gid, assignee) {
+		if (!gid || !assignee) return;
+		const data = await this.call(UkAssign, { task_gid: gid, assignee_gid: String(assignee) });
+		if (!data) return;
+		if (appsmith.store.ukolyOpen === gid) await this.closeDetail();
+		showAlert("Úkol předán: " + (data.assignee || "") + ".", "success");
 	},
 }
