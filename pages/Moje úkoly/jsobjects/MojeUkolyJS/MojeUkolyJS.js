@@ -25,7 +25,19 @@ export default {
 			showAlert((UkLogin.data && UkLogin.data.error) || "Přihlášení se nepovedlo. Zkus to znovu.", "error");
 		}
 		// odpověď přihlášení (i s kartou/PINem v požadavku) nenechávat v paměti dotazu
-		await UkLogin.clear();
+		await this.forget([UkLogin]);
+	},
+
+	// Smaže odpovědi dotazů z paměti stránky. Appsmith u dotazu clear() občas nemá (hlásí „clear is not a function“,
+	// když zrovna dobíhá jiný dotaz); zamčení stránky ani přihlášení na tom nesmí spadnout.
+	async forget(queries) {
+		for (const query of queries) {
+			try {
+				await query.clear();
+			} catch (e) {
+				// nic: data stránky jsou v appsmith.store a ta už smazaná jsou
+			}
+		}
 	},
 
 	startTimer() {
@@ -52,13 +64,9 @@ export default {
 		await storeValue("ukolyTask", null, false);
 		await storeValue("ukolyOpen", null, false);
 		await storeValue("ukolyLide", null, false);
-		await UkPeople.clear();
-		await UkAssign.clear();
-		await UkLogin.clear();
-		await UkList.clear();
-		await UkDetail.clear();
-		await UkDone.clear();
-		await UkComment.clear();
+		await storeValue("ukolyLideChyba", "", false);
+		await storeValue("ukolyLideCas", 0, false);
+		await this.forget([UkPeople, UkAssign, UkLogin, UkList, UkDetail, UkDone, UkComment]);
 		resetWidget("InputUkAuth", false);
 		if (message) showAlert(message, "info");
 	},
@@ -110,6 +118,7 @@ export default {
 			return;
 		}
 		await storeValue("ukolyTask", data.task, false);
+		await this.loadPeople(false);      // detail už je vidět; lidé pro předání úkolu a zmínky se dotáhnou hned za ním
 	},
 
 	async closeDetail() {
@@ -149,11 +158,33 @@ export default {
 	},
 
 	// ------------------------------------------------------------ lidé z Asany (předání úkolu, zmínky)
-	// Seznam si komponenta vyžádá, až je potřeba (otevřený výběr řešitele nebo napsaný zavináč). Drží se do odhlášení.
-	async loadPeople() {
-		if (appsmith.store.ukolyLide || UkPeople.isLoading) return;
-		const data = await this.call(UkPeople, {});
-		if (data && data.people) await storeValue("ukolyLide", data.people, false);
+	// Seznam se načte hned s prvním otevřeným úkolem, takže ve výběru řešitele i u zavináče už je. Komponenta si o něj
+	// řekne i sama (force = tlačítko „Zkusit znovu“). Drží se do odhlášení. Když se nenačte, komponenta ukáže důvod.
+	async loadPeople(force) {
+		const query = UkPeople;           // hned na začátku: po await už Appsmith dotazu občas funkce run() nedá
+		if (appsmith.store.ukolyLide) return;
+		const session = appsmith.store.ukolySession;
+		if (!session) return;
+		if (!force && Date.now() - (appsmith.store.ukolyLideCas || 0) < 8000) return;     // jedno načítání už běží
+		await storeValue("ukolyLideCas", Date.now(), false);
+		await storeValue("ukolyLideChyba", "", false);
+		let problem = "Služba neposlala seznam lidí.";
+		try {
+			const data = await query.run({ session: session });
+			await this.keep(data);
+			if (data && Array.isArray(data.people)) {
+				await storeValue("ukolyLide", data.people, false);
+				return;
+			}
+		} catch (e) {
+			const err = query.data || {};
+			if (err.code === "session_expired") {
+				await this.logout("Přihlášení vypršelo. Přihlas se znovu.");
+				return;
+			}
+			problem = err.error || ("Seznam lidí se nepodařilo načíst" + (e && e.message ? " (" + e.message + ")." : "."));
+		}
+		await storeValue("ukolyLideChyba", problem, false);
 	},
 
 	// Předání úkolu jinému člověku: úkol z mých úkolů zmizí, nového řešitele upozorní Asana.
